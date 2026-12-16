@@ -1,20 +1,39 @@
-import Link from "next/link"
+"use client";
 
-export default function NavBar(){
-    return(
-        <nav className="fixed top-0 w-full flex justify-between items-center px-6 py-4 bg-[#14100C] text-[#EDE6D6] font-work-sans">
-          <div>
-          <Link href={`#hero`} className="font-bold">Casa das Montanhas</Link>
-          </div>
-          <div className="flex gap-6">
-            <Link href={`#about`}>A casa</Link>
-            <Link href={`#hospedagemeventos`}>Hospedagem e eventos</Link>
-            <Link href={`#features`}>Galeria</Link>
-            <Link href="">Faça sua reserva</Link>
-          </div>
-          <div className="border-1 border-[#EDE6D6] px-4 py-2">
-            <Link href="">Consultar datas</Link>
-          </div>
-        </nav>
-    )
+import type { MouseEvent } from "react";
+
+export default function NavBar() {
+  function scrollToSection(event: MouseEvent<HTMLAnchorElement>) {
+    const hash = event.currentTarget.hash;
+    const section = document.getElementById(hash.slice(1));
+
+    if (!section) return;
+
+    event.preventDefault();
+    section.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+      block: "start",
+    });
+    window.history.pushState(null, "", hash);
+  }
+
+  return (
+    <nav className="fixed w-full flex justify-between items-center px-6 py-4 bg-[#2B2016]">
+      <div>
+        <a href="#hero" onClick={scrollToSection} className="font-bold text-[#F5EFE6] text-xl font-slabo">
+          Casa das Montanhas
+        </a>
+      </div>
+      <div className="flex font-bold gap-6 text-[#FFFFFF]">
+        <a href="#home" onClick={scrollToSection}>Início</a>
+        <a href="#about" onClick={scrollToSection}>O espaço</a>
+        <a href="#hospedagemeventos" onClick={scrollToSection}>Hospedagem</a> {/* TODO: Mudar href para hospedagem */}
+        <a href="#hospedagemeventos" onClick={scrollToSection}>Eventos</a> {/* TODO: Mudar href para eventos*/}
+        <a href="#features" onClick={scrollToSection}>Galeria</a> {/* TODO: Mudar href para galeria */}
+        <a href="#bookings" onClick={scrollToSection}>Entrar</a>
+      </div>
+    </nav>
+  );
 }

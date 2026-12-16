@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function AddressSection(){
     return (
-        <section className="flex items-center justify-center py-24 bg-[#5F7052]">
+        <section className="flex items-center justify-center px-6 py-12 bg-[#5F7052]">
             <div className="md:grid md:grid-cols-2 gap-12">
                 <div className="max-w-lg text-[#EDE6D6] py-6">
                         <div className="pb-6">
@@ -19,8 +19,8 @@ export default function AddressSection(){
                             <Link href="" className="max-w-fit cursor-pointer px-6 py-4 rounded-md bg-[#2B2118]">Veja nossa galeria</Link>
                         </div>
                 </div>
-                <div className="border-1">
-                    <h1 className="h-full bg-[#2B2118] text-[#EDE6D6] text-5xl flex items-center justify-center">placeholder</h1>
+                <div className="rounded-md">
+                    <h1 className="h-full rounded-md bg-[#2B2118] text-[#EDE6D6] text-5xl flex items-center justify-center">placeholder</h1>
                 </div>
             </div>
         </section>

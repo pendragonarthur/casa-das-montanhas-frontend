@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
-import { Fraunces, Work_Sans } from "next/font/google";
+import { Slabo_13px, PT_Sans, Spline_Sans_Mono } from "next/font/google";
 import "./globals.css";
+import { cn } from "@/lib/utils";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const slabo = Slabo_13px({
+  variable: "--font-slabo",
   subsets: ["latin"],
+  weight: "400",
 });
 
-const workSans = Work_Sans({
-  variable: "--font-work-sans",
+const ptSans = PT_Sans({
+  variable: "--font-pt-sans",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+});
+
+const splineSansMono = Spline_Sans_Mono({
+  variable: "--font-spline-mono",
   subsets: ["latin"],
 });
 
@@ -19,9 +27,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${fraunces.variable} ${workSans.variable} h-full antialiased`}
+    <html 
+    lang="en" data-scroll-behavior="smooth"
+      className={cn("h-full", "scroll-smooth", "antialiased", slabo.variable, ptSans.variable, splineSansMono.variable)}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
